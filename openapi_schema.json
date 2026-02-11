@@ -1,0 +1,66 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Quote API",
+    "description": "API que devuelve un precio basado en edad y departamento.",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://YOUR-NGROK-URL.ngrok-free.app",
+      "description": "Servidor expuesto con ngrok (reemplazar con tu URL)"
+    }
+  ],
+  "paths": {
+    "/quote": {
+      "post": {
+        "operationId": "getQuote",
+        "summary": "Obtener precio según edad y departamento",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["edad", "departamento"],
+                "properties": {
+                  "edad": {
+                    "type": "integer",
+                    "description": "Edad de la persona"
+                  },
+                  "departamento": {
+                    "type": "string",
+                    "description": "Departamento al que pertenece (ej: Ventas, Ingeniería, Marketing, Recursos Humanos, Finanzas)"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Precio calculado exitosamente",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "edad": {
+                      "type": "integer"
+                    },
+                    "departamento": {
+                      "type": "string"
+                    },
+                    "precio": {
+                      "type": "number"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
