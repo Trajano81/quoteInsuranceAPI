@@ -7,7 +7,7 @@
   },
   "servers": [
     {
-      "url": "https://YOUR-NGROK-URL.ngrok-free.app",
+      "url": "https://florencia-nonpendent-marlin.ngrok-free.dev",
       "description": "Servidor expuesto con ngrok (reemplazar con tu URL)"
     }
   ],
